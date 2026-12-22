@@ -1,0 +1,169 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Bot, Compass, Lightbulb, Map, Sparkles, Wand2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Logo, gradientButton } from "@/components/app/brand";
+import { categories } from "@/lib/data";
+import { seo } from "@/lib/seo";
+
+export const Route = createFileRoute("/")({
+  head: () =>
+    seo(
+      "Learn Anything. Develop Everything. Achieve More.",
+      "An all-in-one platform to learn skills, generate and improve ideas, and get AI-powered guidance.",
+    ),
+  component: Index,
+});
+
+const features = [
+  { to: "/skills", icon: Compass, title: "Skill Explorer", text: "Browse 14 categories with levels and real-world uses." },
+  { to: "/assistant", icon: Bot, title: "AI Personal Assistant", text: "Ask questions and get guidance that fits your goals." },
+  { to: "/ideas", icon: Lightbulb, title: "AI Idea Generator", text: "Startup, project, business, research and creative ideas." },
+  { to: "/improve", icon: Wand2, title: "Idea Improvement", text: "Find weak spots and get a clear implementation plan." },
+  { to: "/roadmap", icon: Map, title: "Learning Roadmap", text: "Beginner-to-advanced plans with exercises and projects." },
+  { to: "/dashboard", icon: Sparkles, title: "Personal Dashboard", text: "Track progress, saved ideas and favourite skills." },
+] as const;
+
+function Index() {
+  return (
+    <div className="min-h-screen bg-background">
+      <section className="bg-hero text-navy-foreground">
+        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
+          <Logo />
+          <nav className="flex items-center gap-1 sm:gap-2">
+            <Button asChild variant="ghost" className="hidden text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground sm:inline-flex">
+              <Link to="/skills">Skills</Link>
+            </Button>
+            <Button asChild variant="ghost" className="hidden text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground sm:inline-flex">
+              <Link to="/assistant">AI Assistant</Link>
+            </Button>
+            <Button asChild className="bg-navy-foreground text-navy hover:bg-navy-foreground/90">
+              <Link to="/dashboard">Open app</Link>
+            </Button>
+          </nav>
+        </header>
+
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pb-28 lg:pt-16">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-navy-foreground/20 bg-navy-foreground/10 px-3 py-1 text-xs font-medium">
+              <Sparkles className="size-3" /> AI-powered skill development
+            </span>
+            <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              Learn Anything. Develop Everything. Achieve More.
+            </h1>
+            <p className="mt-5 max-w-xl text-base text-navy-foreground/80 sm:text-lg">
+              One place for students and curious minds to learn skills, explore opportunities, shape ideas and get
+              guidance from an AI assistant.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className={gradientButton}>
+                <Link to="/dashboard">
+                  Get Started <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-navy-foreground/30 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
+                <Link to="/skills">Explore skills</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-navy-foreground/15 bg-navy-foreground/10 p-5 backdrop-blur-sm">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <Bot className="size-4" /> AI Assistant
+            </div>
+            <div className="mt-4 space-y-3 text-sm">
+              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-brand-gradient px-4 py-2.5">
+                I want to build my first app. Where do I start?
+              </p>
+              <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-navy-foreground px-4 py-2.5 text-navy">
+                Start with Web Development basics, then follow a 6-week roadmap ending in a portfolio project.
+              </p>
+            </div>
+            <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+              {[
+                ["14", "Categories"],
+                ["28", "Skills"],
+                ["5", "Idea types"],
+              ].map(([n, l]) => (
+                <div key={l} className="rounded-xl bg-navy-foreground/10 px-2 py-3">
+                  <div className="font-display text-2xl font-bold">{n}</div>
+                  <div className="text-xs text-navy-foreground/70">{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-bold text-foreground">
+            Everything you need to <span className="text-brand-gradient">grow</span>, in one platform
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Stark Solutions AI brings skill discovery, idea building and personalised learning plans together, so you
+            can move from "I'm curious" to "I built it" without switching tools.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ to, icon: Icon, title, text }) => (
+            <Link key={to} to={to} className="group">
+              <Card className="h-full transition-shadow group-hover:shadow-glow">
+                <CardContent className="p-6">
+                  <span className="grid size-11 place-items-center rounded-xl bg-brand-gradient text-primary-foreground">
+                    <Icon className="size-5" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold text-foreground">{title}</h3>
+                  <p className="mt-1.5 text-sm text-muted-foreground">{text}</p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-secondary/60">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-3xl font-bold text-foreground">Skill categories</h2>
+          <p className="mt-3 text-muted-foreground">Pick a field and start exploring.</p>
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {categories.map(({ name, icon: Icon, blurb }) => (
+              <Link
+                key={name}
+                to="/skills"
+                search={{ category: name }}
+                className="flex items-center gap-3 rounded-2xl border bg-card p-4 transition-shadow hover:shadow-glow"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold text-foreground">{name}</span>
+                  <span className="hidden truncate text-xs text-muted-foreground sm:block">{blurb}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="rounded-3xl bg-hero px-6 py-12 text-center text-navy-foreground sm:px-12">
+          <h2 className="text-3xl font-bold">Ready to start learning?</h2>
+          <p className="mx-auto mt-3 max-w-lg text-navy-foreground/80">
+            Open your dashboard and take the first step today.
+          </p>
+          <Button asChild size="lg" className={`mt-6 ${gradientButton}`}>
+            <Link to="/dashboard">
+              Get Started <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
+        © 2026 Stark Solutions AI · Learn Anything. Develop Everything. Achieve More.
+      </footer>
+    </div>
+  );
+}
